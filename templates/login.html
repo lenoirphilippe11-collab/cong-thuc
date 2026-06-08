@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <div style="max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 8px;">
+        <h2 style="text-align: center;">Dang Nhap / Dang Ky</h2>
+        
+        <!-- Form Dang Nhap -->
+        <form method="POST" style="margin-bottom: 30px; border-bottom: 1px solid #ccc; padding-bottom: 20px;">
+            <input type="hidden" name="hanh_dong" value="dang_nhap">
+            <h3>Dang Nhap</h3>
+            <p>
+                <label>Ten Dang Nhap:</label><br>
+                <input type="text" name="ten_dang_nhap" required style="width: 100%; padding: 8px;">
+            </p>
+            <p>
+                <label>Mat Khau:</label><br>
+                <input type="password" name="mat_khau" required style="width: 100%; padding: 8px;">
+            </p>
+            <button type="submit" class="btn btn-chinh" style="width: 100%;">Dang Nhap</button>
+        </form>
+
+        <!-- Form Dang Ky -->
+        <form method="POST">
+            <input type="hidden" name="hanh_dong" value="dang_ky">
+            <h3>Dang Ky Tai Khoan Moi</h3>
+            <p>
+                <label>Ten Dang Nhap:</label><br>
+                <input type="text" name="ten_dang_nhap" required style="width: 100%; padding: 8px;">
+            </p>
+            <p>
+                <label>Mat Khau:</label><br>
+                <input type="password" name="mat_khau" required style="width: 100%; padding: 8px;">
+            </p>
+            <button type="submit" class="btn btn-chinh" style="width: 100%; background-color: #28a745;">Dang Ky</button>
+        </form>
+    </div>
+{% endblock %}

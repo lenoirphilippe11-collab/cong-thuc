@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ung Dung Cong Thuc Nau An</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        header { background-color: #ff6b6b; color: white; padding: 1rem; text-align: center; }
+        nav { background-color: #333; overflow: hidden; }
+        nav a { float: left; display: block; color: white; text-align: center; padding: 14px 16px; text-decoration: none; }
+        nav a:hover { background-color: #ddd; color: black; }
+        .container { padding: 20px; max-width: 1000px; margin: auto; }
+        .thong_bao { padding: 10px; margin-bottom: 15px; border-radius: 5px; }
+        .thanh_cong { background-color: #d4edda; color: #155724; }
+        .loi { background-color: #f8d7da; color: #721c24; }
+        .thong_tin { background-color: #cce5ff; color: #004085; }
+        .btn { padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-chinh { background-color: #ff6b6b; color: white; }
+        .btn-nguy_hiểm { background-color: #dc3545; color: white; }
+        .btn-sua { background-color: #ffc107; color: black; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sổ Tay Nấu Ăn</h1>
+    </header>
+    <nav>
+        <a href="{{ url_for('trang_chu') }}">Trang Chu</a>
+        {% if session.get('nguoi_dung_hien_tai') %}
+            <a href="{{ url_for('them_cong_thuc') }}">Them Cong Thuc</a>
+            <a href="{{ url_for('dang_xuat') }}" style="float: right;">Dang Xuat ({{ session.get('nguoi_dung_hien_tai') }})</a>
+        {% else %}
+            <a href="{{ url_for('dang_nhap') }}" style="float: right;">Dang Nhap / Dang Ky</a>
+        {% endif %}
+    </nav>
+    <div class="container">
+        {% with thong_bao = get_flashed_messages(with_categories=true) %}
+            {% if thong_bao %}
+                {% for loai_thong_bao, noi_dung in thong_bao %}
+                    <div class="thong_bao {{ loai_thong_bao }}">{{ noi_dung }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

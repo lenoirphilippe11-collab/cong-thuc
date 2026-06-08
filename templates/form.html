@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <div style="max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px;">
+        <h2>{{ tieu_de }}</h2>
+        
+        <form method="POST" enctype="multipart/form-data">
+            <p>
+                <label>Ten Mon An:</label><br>
+                <input type="text" name="ten_mon_an" value="{{ cong_thuc.ten_mon_an if cong_thuc else '' }}" required style="width: 100%; padding: 8px;">
+            </p>
+            
+            <p>
+                <label>Nguyen Lieu:</label><br>
+                <textarea name="nguyen_lieu" rows="4" required style="width: 100%; padding: 8px;">{{ cong_thuc.nguyen_lieu if cong_thuc else '' }}</textarea>
+            </p>
+            
+            <p>
+                <label>Buoc Thuc Hien:</label><br>
+                <textarea name="buoc_thuc_hien" rows="6" required style="width: 100%; padding: 8px;">{{ cong_thuc.buoc_thuc_hien if cong_thuc else '' }}</textarea>
+            </p>
+            
+            <p>
+                <label>Hinh Anh Minh Hoa:</label><br>
+                {% if cong_thuc and cong_thuc.hinh_anh %}
+                    <img src="{{ url_for('static', filename='uploads/' + cong_thuc.hinh_anh) }}" alt="Anh hien tai" style="max-width: 150px; margin-bottom: 10px;"><br>
+                {% endif %}
+                <input type="file" name="hinh_anh" accept="image/*" style="padding: 8px;">
+            </p>
+            
+            <button type="submit" class="btn btn-chinh">Luu Cong Thuc</button>
+            <a href="{{ url_for('trang_chu') }}" class="btn" style="background-color: #ccc;">Huy Bo</a>
+        </form>
+    </div>
+{% endblock %}

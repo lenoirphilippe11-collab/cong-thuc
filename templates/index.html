@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <h2>Danh Sach Cong Thuc</h2>
+    
+    <form method="GET" action="{{ url_for('trang_chu') }}" style="margin-bottom: 20px;">
+        <input type="text" name="tu_khoa" placeholder="Tim kiem ten mon an..." value="{{ tu_khoa_tim_kiem }}" style="padding: 8px; width: 60%;">
+        <button type="submit" class="btn btn-chinh">Tim Kiem</button>
+    </form>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+        {% for cong_thuc in danh_sach_cong_thuc %}
+            <div style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                <img src="{{ url_for('static', filename='uploads/' + cong_thuc.hinh_anh) }}" alt="Hinh anh" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                <h3>{{ cong_thuc.ten_mon_an }}</h3>
+                <p><strong>Nguoi tao:</strong> {{ cong_thuc.nguoi_tao }}</p>
+                <p><strong>Nguyen lieu:</strong> {{ cong_thuc.nguyen_lieu[:50] }}...</p>
+                
+                {% if session.get('nguoi_dung_hien_tai') == cong_thuc.nguoi_tao %}
+                    <a href="{{ url_for('sua_cong_thuc', id=cong_thuc.id) }}" class="btn btn-sua">Sua</a>
+                    <a href="{{ url_for('xoa_cong_thuc', id=cong_thuc.id) }}" class="btn btn-nguy_hiểm" onclick="return confirm('Ban co chac chan muon xoa?');">Xoa</a>
+                {% endif %}
+            </div>
+        {% else %}
+            <p>Khong tim thay cong thuc nao.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
